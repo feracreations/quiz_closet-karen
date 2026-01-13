@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Descubra seu Perfil de Closet | Karen Arnone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf6f0 0%, #f5e6e0 50%, #efe4e1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #8e6b5a;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            color: #b8998c;
+            letter-spacing: 1px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(142, 107, 90, 0.15);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .closet-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: swing 3s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .welcome-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #5d4e46;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .welcome-text {
+            color: #8b7b74;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .welcome-text em {
+            color: #c9a690;
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c9a690 0%, #b8998c 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(201, 166, 144, 0.4);
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            box-shadow: 0 5px 20px rgba(201, 166, 144, 0.5);
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(201, 166, 144, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c9a690, #d4b8a8);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #b8998c;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 24px;
+            padding: 35px 25px;
+            box-shadow: 0 20px 60px rgba(142, 107, 90, 0.15);
+        }
+
+        .story-text {
+            background: linear-gradient(135deg, #fdf6f0, #fce8e4);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border-left: 4px solid #c9a690;
+        }
+
+        .story-text p {
+            color: #6d5d55;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .question-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #5d4e46;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #fdf9f7;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+            border-color: #c9a690;
+        }
+
+        .option-emoji {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            color: #5d4e46;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #b8998c;
+            border: 2px solid #d4c4bc;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .btn-secondary:active {
+            border-color: #c9a690;
+            color: #8e6b5a;
+        }
+
+        .btn-next {
+            flex: 1;
+            background: linear-gradient(135deg, #c9a690 0%, #b8998c 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+            pointer-events: none;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        .btn-next.enabled {
+            opacity: 1;
+            pointer-events: auto;
+            box-shadow: 0 10px 30px rgba(201, 166, 144, 0.4);
+        }
+
+        .btn-next.enabled:active {
+            transform: scale(0.98);
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 25px;
+            box-shadow: 0 20px 60px rgba(142, 107, 90, 0.15);
+            text-align: center;
+        }
+
+        .result-badge {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #c9a690, #d4b8a8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 3rem;
+            box-shadow: 0 15px 40px rgba(201, 166, 144, 0.3);
+        }
+
+        .result-type {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #5d4e46;
+            margin-bottom: 10px;
+        }
+
+        .result-subtitle {
+            color: #c9a690;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .result-description {
+            color: #8b7b74;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .result-tips {
+            background: linear-gradient(135deg, #fdf6f0, #fce8e4);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .tips-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #5d4e46;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #6d5d55;
+            font-size: 0.9rem;
+        }
+
+        .tip-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #5d4e46, #8e6b5a);
+            padding: 30px 25px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:active {
+            transform: scale(0.98);
+        }
+
+        .whatsapp-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #b8998c;
+            font-size: 0.8rem;
+        }
+
+        .loading-screen {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .loading-screen.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #f3e5f5;
+            border-top: 4px solid #c9a690;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #8b7b74;
+            font-size: 1rem;
+        }
+
+        .loading-subtext {
+            color: #c9a690;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .name-input-container {
+            margin: 25px 0;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e8ddd7;
+            border-radius: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #5d4e46;
+            text-align: center;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            background: white;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #c9a690;
+            box-shadow: 0 5px 20px rgba(201, 166, 144, 0.2);
+        }
+
+        .name-input::placeholder {
+            color: #c9b8b0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">Karen Arnone</div>
+            <div class="tagline">Personal Organizer</div>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div class="screen active" id="welcome">
+            <div class="welcome-card">
+                <div class="closet-icon">👗</div>
+                <h1 class="welcome-title">Seu closet está pedindo socorro?</h1>
+                <p class="welcome-text">
+                    Calma, você não está sozinha! ✨<br><br>
+                    Vamos descobrir <em>qual é o seu perfil de closet</em> e como 
+                    transformar seu guarda-roupa num espaço que você ama abrir 
+                    toda manhã!<br><br>
+                    São apenas 6 perguntas rápidas e reveladoras. Bora? 💫
+                </p>
+                <div class="name-input-container">
+                    <input type="text" class="name-input" id="userName" placeholder="Primeiro, qual é o seu nome?">
+                </div>
+                <button type="button" class="btn-primary" id="startBtn">Descobrir meu perfil ✨</button>
+            </div>
+        </div>
+
+        <!-- Question Screens -->
+        <div class="screen" id="questions">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Pergunta 1 de 6</div>
+            </div>
+            <div class="question-card" id="questionCard"></div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div class="screen loading-screen" id="loading">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Analisando seu perfil de closet...</div>
+            <div class="loading-subtext">Preparando um diagnóstico especial!</div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="screen" id="result">
+            <div class="result-card" id="resultCard"></div>
+        </div>
+
+        <footer class="footer">
+            © 2025 Karen Arnone • Personal Organizer
+        </footer>
+    </div>
+
+    <script>
+        var questions = [
+            {
+                story: "É segunda-feira de manhã. O despertador tocou, você precisa se arrumar para um compromisso importante. Você abre o guarda-roupa e... 👀",
+                question: "O que acontece?",
+                options: [
+                    { emoji: "😩", text: "Entro em pânico! Não acho nada e acabo atrasada", type: "chaos" },
+                    { emoji: "🤔", text: "Fico 20 minutos olhando e 'não tenho nada pra vestir'", type: "overwhelmed" },
+                    { emoji: "😤", text: "Acho a roupa, mas está amassada ou no fundo de tudo", type: "disorganized" },
+                    { emoji: "🙈", text: "Uso sempre as mesmas 5 peças e ignoro o resto", type: "stuck" }
+                ]
+            },
+            {
+                story: "Você decide finalmente organizar o closet. Separa um sábado inteiro pra isso, cheia de motivação... 💪",
+                question: "O que geralmente acontece?",
+                options: [
+                    { emoji: "😵", text: "Começo empolgada, canso no meio e deixo pior", type: "burnout" },
+                    { emoji: "💔", text: "Não consigo desapegar de nada, tudo tem memória", type: "emotional" },
+                    { emoji: "🔄", text: "Organizo, mas em 2 semanas volta tudo ao caos", type: "temporary" },
+                    { emoji: "🤷", text: "Nem sei por onde começar, desisto antes de tentar", type: "paralyzed" }
+                ]
+            },
+            {
+                story: "Olhando pro seu guarda-roupa agora, você percebe que... 👁️",
+                question: "Qual é a maior verdade sobre ele?",
+                options: [
+                    { emoji: "🛍️", text: "Tenho MUITA roupa, mas uso só uma fração", type: "excess" },
+                    { emoji: "👻", text: "Tem peças ali que nem lembro que existem", type: "forgotten" },
+                    { emoji: "📦", text: "Está lotado de coisas que não me servem mais", type: "outdated" },
+                    { emoji: "🎭", text: "As roupas não combinam com quem sou hoje", type: "identity" }
+                ]
+            },
+            {
+                story: "Imagina abrir seu closet e sentir paz... tudo visível, organizado por cor, cada peça no lugar. Você se veste em 5 minutos, confiante! ✨",
+                question: "O que te impede de ter isso hoje?",
+                options: [
+                    { emoji: "⏰", text: "Falta de tempo - minha rotina é muito corrida", type: "time" },
+                    { emoji: "🧠", text: "Não sei como organizar de um jeito que funcione", type: "method" },
+                    { emoji: "❤️", text: "Apego emocional - não consigo desapegar", type: "attachment" },
+                    { emoji: "🌀", text: "Tudo junto! É um combo de problemas", type: "combo" }
+                ]
+            },
+            {
+                story: "Se você pudesse mudar UMA coisa no seu closet agora, seria... 🪄",
+                question: "Qual transformação você mais deseja?",
+                options: [
+                    { emoji: "👁️", text: "Ver TUDO que tenho de forma clara e acessível", type: "visibility" },
+                    { emoji: "🎨", text: "Ter looks prontos que combinam entre si", type: "combinations" },
+                    { emoji: "🧘", text: "Sentir paz e leveza ao abrir o guarda-roupa", type: "peace" },
+                    { emoji: "👑", text: "Me sentir estilosa com o que já tenho", type: "style" }
+                ]
+            },
+            {
+                story: "Última pergunta! Quase lá... 🔮",
+                question: "Qual frase mais combina com você?",
+                options: [
+                    { emoji: "👩‍👧‍👦", text: "Sou mãe e meu closet virou um caos junto com a rotina", type: "mom" },
+                    { emoji: "💼", text: "Trabalho muito e não sobra energia pra organizar", type: "busy" },
+                    { emoji: "🦋", text: "Mudei de corpo/estilo e não sei mais o que me serve", type: "transition" },
+                    { emoji: "🌸", text: "Quero me cuidar mais e começar pelo meu espaço", type: "selfcare" }
+                ]
+            }
+        ];
+
+        var results = {
+            chaos: {
+                emoji: "🌪️",
+                type: "O Closet Furacão",
+                subtitle: "Caos criativo que precisa de estrutura!",
+                description: "seu closet é reflexo de uma vida intensa e cheia de demandas! O problema não é você, é a falta de um sistema que funcione com sua rotina. Com a organização certa, você vai economizar tempo TODA manhã e nunca mais sair de casa estressada!",
+                tips: [
+                    "Organização por frequência de uso: peças do dia a dia na altura dos olhos",
+                    "Ganchos e organizadores que mostram tudo de uma vez",
+                    "Sistema de looks pré-montados para dias corridos"
+                ]
+            },
+            overwhelmed: {
+                emoji: "🏔️",
+                type: "O Closet Montanha",
+                subtitle: "Abundância que esconde tesouros!",
+                description: "você tem um guarda-roupa cheio de possibilidades, mas não consegue enxergá-las! É como ter um baú de tesouros que você não sabe abrir. Uma curadoria inteligente vai revelar looks incríveis que estão escondidos ali!",
+                tips: [
+                    "Curadoria: manter só o que você AMA e USA",
+                    "Organização por categoria e cor para facilitar combinações",
+                    "Descobrir novas combinações com peças que você já tem"
+                ]
+            },
+            disorganized: {
+                emoji: "🎪",
+                type: "O Closet Circo",
+                subtitle: "Tudo está ali, só não no lugar certo!",
+                description: "você até tem as peças certas, mas elas vivem escondidas, amassadas ou inacessíveis! O segredo está em criar 'casas' para cada categoria. Quando cada peça tem seu lugar, manter a ordem vira automático!",
+                tips: [
+                    "Divisórias e caixas organizadoras por categoria",
+                    "Técnica de dobra que economiza espaço e evita amassar",
+                    "Rotina simples de 5 minutos para manter a ordem"
+                ]
+            },
+            stuck: {
+                emoji: "🔁",
+                type: "O Closet Repeteco",
+                subtitle: "Zona de conforto fashionista!",
+                description: "você criou um 'uniforme' e parou de explorar seu guarda-roupa! Tem peças lindas esperando uma chance, enquanto você repete as mesmas 5 combinações. É hora de redescobrir seu próprio closet e variar sem medo!",
+                tips: [
+                    "Rodízio semanal de peças para usar tudo que tem",
+                    "Combinações novas com peças que você esqueceu",
+                    "Organização que deixa tudo visível e convidativo"
+                ]
+            },
+            emotional: {
+                emoji: "💝",
+                type: "O Closet Memória Afetiva",
+                subtitle: "Coração gigante, espaço apertado!",
+                description: "cada peça conta uma história, e desapegar parece impossível! Mas guardar tudo não é honrar as memórias - é soterrar o presente. Vou te ajudar a fazer uma curadoria gentil, mantendo o que importa e abrindo espaço pro novo!",
+                tips: [
+                    "Método gentil de desapego: sem pressão, com consciência",
+                    "Caixa de memórias para peças especiais que não usa mais",
+                    "Doar com propósito: suas roupas podem fazer alguém feliz"
+                ]
+            },
+            temporary: {
+                emoji: "🔄",
+                type: "O Closet Ioiô",
+                subtitle: "Organiza, desorganiza, repete!",
+                description: "você até consegue organizar, mas não consegue MANTER! O problema não é falta de vontade, é falta de um sistema sustentável. Precisa de uma organização que funcione com sua rotina real, não contra ela!",
+                tips: [
+                    "Sistema de manutenção em 5 minutos por dia",
+                    "Organização pensada para seu estilo de vida real",
+                    "Hábitos simples que mantêm a ordem sem esforço"
+                ]
+            },
+            default: {
+                emoji: "✨",
+                type: "O Closet em Transformação",
+                subtitle: "Pronto para uma nova fase!",
+                description: "você sabe que merece um closet que funcione para você, que traga paz e facilite sua rotina. O primeiro passo é reconhecer que precisa de mudança - e você já deu! Agora é hora de agir!",
+                tips: [
+                    "Diagnóstico personalizado do seu espaço e necessidades",
+                    "Método adaptado à sua rotina e estilo de vida",
+                    "Transformação que vai muito além da organização física"
+                ]
+            }
+        };
+
+        var currentQuestion = 0;
+        var answers = [];
+        var userName = "";
+
+        function init() {
+            var startBtn = document.getElementById('startBtn');
+            if (startBtn) {
+                startBtn.onclick = function(e) {
+                    e.preventDefault();
+                    startQuiz();
+                };
+            }
+        }
+
+        function startQuiz() {
+            var nameInput = document.getElementById('userName');
+            userName = nameInput ? (nameInput.value.trim() || "Linda") : "Linda";
+            
+            document.getElementById('welcome').classList.remove('active');
+            document.getElementById('questions').classList.add('active');
+            showQuestion(0);
+        }
+
+        function showQuestion(index) {
+            var q = questions[index];
+            var progress = ((index + 1) / questions.length) * 100;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 'Pergunta ' + (index + 1) + ' de ' + questions.length;
+            
+            var optionsHTML = '';
+            for (var i = 0; i < q.options.length; i++) {
+                var opt = q.options[i];
+                optionsHTML += '<div class="option" data-index="' + i + '">' +
+                    '<span class="option-emoji">' + opt.emoji + '</span>' +
+                    '<span class="option-text">' + opt.text + '</span>' +
+                '</div>';
+            }
+            
+            var backButton = index > 0 ? '<button type="button" class="btn-secondary" id="prevBtn">← Voltar</button>' : '<div></div>';
+            
+            document.getElementById('questionCard').innerHTML = 
+                '<div class="story-text">' +
+                    '<p>' + q.story + '</p>' +
+                '</div>' +
+                '<h2 class="question-title">' + q.question + '</h2>' +
+                '<div class="options" id="options">' +
+                    optionsHTML +
+                '</div>' +
+                '<div class="nav-buttons">' +
+                    backButton +
+                    '<button type="button" class="btn-next" id="btnNext">Próxima →</button>' +
+                '</div>';
+            
+            // Add click handlers
+            var options = document.querySelectorAll('.option');
+            for (var j = 0; j < options.length; j++) {
+                (function(opt, idx) {
+                    opt.onclick = function(e) {
+                        e.preventDefault();
+                        selectOption(idx);
+                    };
+                })(options[j], j);
+            }
+            
+            var nextBtn = document.getElementById('btnNext');
+            if (nextBtn) {
+                nextBtn.onclick = function(e) {
+                    e.preventDefault();
+                    nextQuestion();
+                };
+            }
+            
+            var prevBtn = document.getElementById('prevBtn');
+            if (prevBtn) {
+                prevBtn.onclick = function(e) {
+                    e.preventDefault();
+                    prevQuestion();
+                };
+            }
+            
+            // Restore selection if going back
+            if (answers[currentQuestion] !== undefined) {
+                var savedAnswer = answers[currentQuestion];
+                for (var k = 0; k < q.options.length; k++) {
+                    if (q.options[k].type === savedAnswer) {
+                        options[k].classList.add('selected');
+                        document.getElementById('btnNext').classList.add('enabled');
+                        break;
+                    }
+                }
+            }
+        }
+
+        function selectOption(optionIndex) {
+            var options = document.querySelectorAll('.option');
+            for (var i = 0; i < options.length; i++) {
+                options[i].classList.remove('selected');
+            }
+            options[optionIndex].classList.add('selected');
+            
+            answers[currentQuestion] = questions[currentQuestion].options[optionIndex].type;
+            document.getElementById('btnNext').classList.add('enabled');
+        }
+
+        function nextQuestion() {
+            if (!answers[currentQuestion]) return;
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                showLoading();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function showLoading() {
+            document.getElementById('questions').classList.remove('active');
+            document.getElementById('loading').classList.add('active');
+            
+            setTimeout(function() {
+                document.getElementById('loading').classList.remove('active');
+                showResult();
+            }, 2500);
+        }
+
+        function showResult() {
+            document.getElementById('result').classList.add('active');
+            
+            var mainAnswer = answers[0];
+            var result = results[mainAnswer] || results['default'];
+            
+            var whatsappMessage = encodeURIComponent(
+                'Oi Karen! 👗 Fiz o quiz do closet e descobri que tenho "' + result.type + '"!\n\n' +
+                'Me identifiquei demais! Quero saber como você pode me ajudar a transformar meu guarda-roupa.\n\n' +
+                'Podemos conversar? ✨'
+            );
+            
+            var tipsHTML = '';
+            for (var i = 0; i < result.tips.length; i++) {
+                tipsHTML += '<div class="tip-item"><span>✓</span><span>' + result.tips[i] + '</span></div>';
+            }
+            
+            document.getElementById('resultCard').innerHTML = 
+                '<div class="result-badge">' + result.emoji + '</div>' +
+                '<h2 class="result-type">' + result.type + '</h2>' +
+                '<p class="result-subtitle">' + result.subtitle + '</p>' +
+                '<p class="result-description">' + userName + ', ' + result.description + '</p>' +
+                '<div class="result-tips">' +
+                    '<h3 class="tips-title">💡 O que pode te ajudar:</h3>' +
+                    tipsHTML +
+                '</div>' +
+                '<div class="cta-section">' +
+                    '<h3 class="cta-title">Pronta pra transformação?</h3>' +
+                    '<p class="cta-text">Vamos conversar! Te explico como funciona meu trabalho e como posso transformar seu closet (e suas manhãs!). 💫</p>' +
+                    '<a href="https://wa.me/5511982112724?text=' + whatsappMessage + '" class="btn-whatsapp">' +
+                        '<svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">' +
+                            '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>' +
+                        '</svg>' +
+                        'Conversar com a Karen' +
+                    '</a>' +
+                '</div>';
+        }
+
+        // Initialize on load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
